@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faturamento SUS — Hospital Imaculada Conceição</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:        #F4F6F9;
+  --sidebar:   #0F1923;
+  --sidebar2:  #1A2535;
+  --accent:    #2563EB;
+  --accent2:   #3B82F6;
+  --success:   #16A34A;
+  --warning:   #D97706;
+  --danger:    #DC2626;
+  --white:     #FFFFFF;
+  --card:      #FFFFFF;
+  --border:    #E2E8F0;
+  --text:      #1E293B;
+  --text2:     #64748B;
+  --text3:     #94A3B8;
+  --mono:      'IBM Plex Mono', monospace;
+  --sans:      'IBM Plex Sans', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);display:flex;height:100vh;overflow:hidden}
+
+/* ── SIDEBAR ── */
+#sidebar {
+  width:240px;flex-shrink:0;background:var(--sidebar);
+  display:flex;flex-direction:column;height:100vh;
+  position:relative;z-index:10;
+}
+.sidebar-header{padding:20px 18px 16px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sidebar-logo{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.logo-icon{width:32px;height:32px;background:var(--accent);border-radius:8px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.logo-text{font-size:13px;font-weight:700;color:#fff;line-height:1.2}
+.logo-sub{font-size:10px;color:rgba(255,255,255,.4);font-weight:400;margin-top:2px}
+.sidebar-section{padding:16px 10px 4px;font-size:10px;font-weight:700;color:rgba(255,255,255,.3);text-transform:uppercase;letter-spacing:.1em}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:7px;margin:1px 8px;
+  cursor:pointer;color:rgba(255,255,255,.55);font-size:13px;font-weight:500;
+  transition:all .15s;user-select:none}
+.nav-item:hover{background:rgba(255,255,255,.06);color:rgba(255,255,255,.85)}
+.nav-item.active{background:var(--accent);color:#fff}
+.nav-item .ni{width:18px;text-align:center;font-size:14px;flex-shrink:0}
+.nav-badge{margin-left:auto;font-size:9px;background:var(--accent2);color:#fff;
+  padding:2px 6px;border-radius:999px;font-weight:700}
+.sidebar-footer{margin-top:auto;padding:12px 16px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:11px;color:rgba(255,255,255,.25);line-height:1.5}
+
+/* ── MAIN ── */
+#main{flex:1;overflow-y:auto;display:flex;flex-direction:column}
+.topbar{background:var(--card);border-bottom:1px solid var(--border);
+  padding:14px 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text)}
+.topbar-sub{font-size:12px;color:var(--text2);margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:8px}
+.tag{font-size:11px;padding:3px 10px;border-radius:999px;font-weight:600}
+.tag-blue{background:#EFF6FF;color:var(--accent)}
+.tag-green{background:#F0FDF4;color:var(--success)}
+
+.content{padding:24px 28px;flex:1}
+
+/* ── MÓDULO PLACEHOLDER ── */
+.module{display:none}
+.module.active{display:block}
+
+/* ── CARDS ── */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:16px}
+.card-title{font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.metrics-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.metric-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+.metric-label{font-size:11px;color:var(--text2);margin-bottom:4px}
+.metric-value{font-size:22px;font-weight:700;color:var(--text)}
+.metric-value.blue{color:var(--accent)}
+.metric-value.green{color:var(--success)}
+.metric-value.red{color:var(--danger)}
+
+/* ── BOTÕES ── */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border:1px solid var(--border);
+  border-radius:8px;background:var(--white);color:var(--text);font-family:var(--sans);
+  font-size:13px;font-weight:500;cursor:pointer;transition:all .15s}
+.btn:hover:not(:disabled){background:var(--bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn.primary:hover:not(:disabled){background:#1D4ED8;border-color:#1D4ED8}
+.btn.success{background:var(--success);color:#fff;border-color:var(--success)}
+.btn.excel{background:#166534;color:#fff;border-color:#166534}
+.btn.pdf-b{background:#991B1B;color:#fff;border-color:#991B1B}
+.btn.doc-b{background:#1E3A5F;color:#fff;border-color:#1E3A5F}
+.btn-group{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ── FORMULÁRIOS ── */
+.field-label{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px;display:block}
+.input-text{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;
+  font-family:var(--sans);font-size:13px;background:var(--white);color:var(--text);outline:none}
+.input-text:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(37,99,235,.1)}
+textarea.input-text{resize:vertical;min-height:80px}
+.drop-zone{border:2px dashed var(--border);border-radius:10px;padding:20px;text-align:center;
+  cursor:pointer;color:var(--text2);font-size:13px;transition:all .15s;background:var(--bg)}
+.drop-zone:hover,.drop-zone.over{background:#EFF6FF;border-color:var(--accent)}
+.drop-zone.done{background:#F0FDF4;border-color:var(--success);color:var(--success)}
+
+/* ── STEPS ── */
+.steps{display:flex;gap:0;margin-bottom:16px;border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.step-item{flex:1;padding:10px;text-align:center;font-size:12px;font-weight:600;
+  color:var(--text3);background:var(--card);border-right:1px solid var(--border);cursor:default}
+.step-item:last-child{border-right:none}
+.step-item.ativo{background:var(--accent);color:#fff}
+.step-item.done{background:#F0FDF4;color:var(--success)}
+
+/* ── ALERTAS ── */
+.alert{padding:10px 14px;border-radius:8px;font-size:13px;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start}
+.alert.info{background:#EFF6FF;border:1px solid #BFDBFE;color:#1E40AF}
+.alert.warn{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
+.alert.success{background:#F0FDF4;border:1px solid #BBF7D0;color:#14532D}
+
+/* ── TABELA ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{background:var(--accent);color:#fff;padding:8px 10px;text-align:left;font-size:11px;font-weight:700}
+td{padding:7px 10px;border-bottom:1px solid var(--border);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--text)}
+tr:nth-child(even) td{background:#F8FAFC}
+tr.grp-hdr td{background:#1E3A5F;color:#fff;font-weight:700;text-align:center;text-transform:uppercase;font-size:11px}
+tr.grp-circ td{background:#4C1D95;color:#fff;text-align:center;font-weight:700;font-size:11px;text-transform:uppercase}
+tr.grp-aux  td{background:#6B21A8;color:#fff;text-align:center;font-weight:700;font-size:11px;text-transform:uppercase}
+tr.grp-anes td{background:#3B0764;color:#fff;text-align:center;font-weight:700;font-size:11px;text-transform:uppercase}
+tr.grp-out  td{background:#1E1B4B;color:#fff;text-align:center;font-weight:700;font-size:11px;text-transform:uppercase}
+tr.tot-grp td{background:#EDE9FE;color:#4C1D95;font-weight:700}
+tr.tot-crm td{background:#4C1D95;color:#fff;font-weight:700}
+tr.med-hdr td{background:#E0F2FE;font-weight:700;color:#0C4A6E;white-space:normal}
+tr.par td{background:#FAFAFA}
+input[type=checkbox]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer}
+select{padding:7px 10px;border:1px solid var(--border);border-radius:8px;font-family:var(--sans);font-size:13px;background:var(--white);color:var(--text);outline:none}
+select:focus{border-color:var(--accent)}
+
+/* ── PROGRESS ── */
+.progress-wrap{padding:12px 14px;background:var(--bg);border:1px solid var(--border);border-radius:8px;margin-top:10px}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+
+/* ── DASHBOARD HOME ── */
+.home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:20px}
+.home-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;
+  cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.home-card:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(37,99,235,.1);transform:translateY(-2px)}
+.home-card-icon{font-size:28px;margin-bottom:10px}
+.home-card-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px}
+.home-card-desc{font-size:12px;color:var(--text2);line-height:1.5}
+.home-card-tag{position:absolute;top:12px;right:12px;font-size:10px;font-weight:700;
+  padding:2px 8px;border-radius:999px}
+.hct-active{background:#DCFCE7;color:#166534}
+.hct-soon{background:#FEF3C7;color:#92400E}
+
+/* ── GRUPOS / CHIPS ── */
+.chip{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;font-size:10px;font-weight:700}
+.chip-auto{background:#EDE9FE;color:#4C1D95}
+.chip-grp{background:#DCFCE7;color:#166534}
+.chip-man{background:#FEF3C7;color:#92400E}
+.chip-ign{background:var(--bg);color:var(--text2)}
+.chip-nf{background:#FEE2E2;color:#991B1B}
+.grupo-btn{padding:6px 14px;border:1px solid var(--border);border-radius:7px;
+  font-size:12px;cursor:pointer;background:var(--white);color:var(--text2);
+  font-family:var(--sans);margin-right:4px;margin-bottom:4px;transition:all .15s}
+.grupo-btn:hover{background:var(--bg)}
+.grupo-btn.ativo{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tag-rem{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:11px;background:#EDE9FE;color:#4C1D95;border:1px solid #C4B5FD;
+  margin:2px;cursor:pointer;transition:background .1s}
+.tag-rem:hover{background:#FEE2E2;border-color:#FCA5A5;color:#991B1B}
+.med-cfg-row{display:flex;align-items:center;gap:10px;padding:8px 10px;
+  border-bottom:1px solid #F1F5F9;font-size:13px}
+.med-cfg-row:hover{background:#F8FAFC}
+.cfg-search{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:8px;
+  font-family:var(--sans);font-size:13px;background:var(--white);outline:none;margin-bottom:10px}
+.cfg-search:focus{border-color:var(--accent)}
+.opt-row{display:flex;align-items:center;gap:8px;padding:6px 10px;border:1px solid var(--border);
+  border-radius:7px;cursor:pointer;font-size:13px;margin-bottom:4px;transition:background .1s}
+.opt-row:hover{background:var(--bg)}
+.opt-row.sel{border-color:var(--accent);background:#EFF6FF;color:var(--accent)}
+.opt-row input{width:14px;height:14px;cursor:pointer;accent-color:var(--accent)}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.opt-label{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:6px}
+.badge-cfg{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;
+  font-size:11px;background:var(--bg);color:var(--text2);border:1px solid var(--border);
+  margin-right:4px;margin-bottom:4px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<!-- ══ SIDEBAR ══════════════════════════════════════ -->
+<div id="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🏥</div>
+      <div>
+        <div class="logo-text">Faturamento SUS</div>
+        <div class="logo-sub">Hospital Imaculada Conceição</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">Principal</div>
+  <div class="nav-item active" id="nav-home" onclick="navTo('home')">
+    <span class="ni">🏠</span> Início
+  </div>
+
+  <div class="sidebar-section">Honorários</div>
+  <div class="nav-item" id="nav-pediatria" onclick="navTo('pediatria')">
+    <span class="ni">👶</span> Pediatria
+    <span class="nav-badge">PDF</span>
+  </div>
+  <div class="nav-item" id="nav-ortopedia" onclick="navTo('ortopedia')">
+    <span class="ni">🦴</span> Ortopedia
+    <span class="nav-badge">XLS</span>
+  </div>
+
+  <div class="sidebar-section">Faturamento</div>
+  <div class="nav-item" id="nav-homonimos" onclick="navTo('homonimos')">
+    <span class="ni">📋</span> AIH's Homônimas
+    <span class="nav-badge">DOC</span>
+  </div>
+
+  <div class="sidebar-section">Em breve</div>
+  <div class="nav-item" style="opacity:.4;cursor:default">
+    <span class="ni">📊</span> Relatório Mensal
+  </div>
+  <div class="nav-item" style="opacity:.4;cursor:default">
+    <span class="ni">🔍</span> Auditoria AIHs
+  </div>
+
+  <div class="sidebar-footer">
+    v1.0 · 2026<br>
+    Adicione novas ferramentas conforme necessário
+  </div>
+</div>
+
+<!-- ══ MAIN ══════════════════════════════════════════ -->
+<div id="main">
+
+  <!-- TOPBAR dinâmica -->
+  <div class="topbar">
+    <div>
+      <div class="topbar-title" id="topbar-title">Início</div>
+      <div class="topbar-sub" id="topbar-sub">Plataforma de faturamento SUS</div>
+    </div>
+    <div class="topbar-right">
+      <span class="tag tag-blue" id="topbar-tag">Dashboard</span>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- ══ HOME ══ -->
+    <div class="module active" id="mod-home">
+      <div class="home-grid">
+        <div class="home-card" onclick="navTo('pediatria')">
+          <span class="home-card-tag hct-active">Ativo</span>
+          <div class="home-card-icon">👶</div>
+          <div class="home-card-title">Honorários Pediatria</div>
+          <div class="home-card-desc">Filtra atendimentos pediátricos do SPDATA, aplica regras de dias úteis/FDS e gera relatório PDF.</div>
+        </div>
+        <div class="home-card" onclick="navTo('ortopedia')">
+          <span class="home-card-tag hct-active">Ativo</span>
+          <div class="home-card-icon">🦴</div>
+          <div class="home-card-title">Honorários Ortopedia</div>
+          <div class="home-card-desc">Separa atendimentos por cirurgião, auxiliar, anestesista e outros. Gera Excel e PDF formatados.</div>
+        </div>
+        <div class="home-card" onclick="navTo('homonimos')">
+          <span class="home-card-tag hct-active">Ativo</span>
+          <div class="home-card-icon">📋</div>
+          <div class="home-card-title">AIH's Homônimas</div>
+          <div class="home-card-desc">Cruza AIHs rejeitadas com relatório SPDATA, ordena alfabeticamente e gera documento Word.</div>
+        </div>
+        <div class="home-card" style="cursor:default;opacity:.6">
+          <span class="home-card-tag hct-soon">Em breve</span>
+          <div class="home-card-icon">➕</div>
+          <div class="home-card-title">Nova ferramenta</div>
+          <div class="home-card-desc">Novas funcionalidades serão adicionadas aqui conforme a necessidade.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Como usar</div>
+        <div style="font-size:13px;color:var(--text2);line-height:1.8">
+          <strong style="color:var(--text)">1.</strong> Selecione a ferramenta no menu à esquerda<br>
+          <strong style="color:var(--text)">2.</strong> Faça upload do PDF do SPDATA ou cole o texto copiado<br>
+          <strong style="color:var(--text)">3.</strong> Revise os dados e configure as opções<br>
+          <strong style="color:var(--text)">4.</strong> Gere o arquivo — Excel, PDF ou Word — direto no navegador<br><br>
+          <span style="color:var(--text3);font-size:12px">💡 Nenhum dado é enviado para servidores externos. Tudo roda localmente no seu navegador.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══ PEDIATRIA ══ -->
+    <div class="module" id="mod-pediatria">
+      <div id="ped-sec-upload">
+        <div class="card">
+          <div class="card-title">Relatório SPDATA — Honorários Médicos</div>
+          <div class="drop-zone" id="ped-drop" onclick="document.getElementById('ped-finput').click()">
+            <div style="font-size:28px;margin-bottom:8px">📂</div>
+            <strong>Clique para selecionar o PDF</strong> ou arraste aqui<br>
+            <span style="font-size:11px;opacity:.7">Relatório analítico de internação — todos os médicos</span>
+          </div>
+          <input type="file" id="ped-finput" accept=".pdf" style="display:none">
+          <div style="margin-top:12px">
+            <span class="field-label">Ou cole o texto copiado do PDF</span>
+            <textarea class="input-text" id="ped-txt" placeholder="Ctrl+A no PDF, Ctrl+C, cole aqui..."></textarea>
+            <button class="btn primary" style="margin-top:8px" onclick="pedProcessar(document.getElementById('ped-txt').value)">▶ Processar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ped-sec-cfg" class="hidden">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <div>
+              <div class="card-title" style="margin-bottom:0">Confirmar médicos — Pediatria</div>
+              <div style="font-size:12px;color:var(--text2)">Médicos com proc. 0301010145 ou 0310010020 são identificados automaticamente</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn" onclick="pedVoltar()">← Voltar</button>
+              <button class="btn success" onclick="pedAplicar()">→ Ver relatório</button>
+            </div>
+          </div>
+          <div class="alert info" id="ped-alerta"></div>
+          <input class="cfg-search" type="text" id="ped-busca" placeholder="🔍 Buscar médico..." oninput="pedRenderCfg()">
+          <div id="ped-cfg-lista"></div>
+        </div>
+      </div>
+
+      <div id="ped-sec-resultado" class="hidden">
+        <div class="metrics-grid" id="ped-metricas"></div>
+        <div class="card">
+          <div class="btn-group" style="margin-bottom:14px">
+            <select id="ped-fmedico" onchange="pedRenderTabela()"><option value="">Todos os médicos</option></select>
+            <select id="ped-fstatus" onchange="pedRenderTabela()">
+              <option value="">Todos os status</option>
+              <option value="PAGAR">✅ A pagar</option>
+              <option value="EXCLUIR">❌ Excluídos</option>
+            </select>
+            <button class="btn pdf-b" onclick="pedAbrirOpcoes()">📄 Gerar PDF</button>
+            <button class="btn" onclick="pedVoltarCfg()">⚙️ Editar médicos</button>
+          </div>
+          <div class="table-wrap" id="ped-tabela"></div>
+        </div>
+      </div>
+
+      <div id="ped-sec-opcoes" class="hidden">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <div><div class="card-title" style="margin-bottom:0">Configurar PDF — Pediatria</div></div>
+            <div class="btn-group">
+              <button class="btn" onclick="pedFecharOpcoes()">← Voltar</button>
+              <button class="btn pdf-b" id="ped-btn-gerar" onclick="pedGerarPDF()">📄 Gerar PDF</button>
+            </div>
+          </div>
+          <div class="opt-grid" style="margin-bottom:14px">
+            <div>
+              <div class="opt-label">Ordem dos médicos</div>
+              <label class="opt-row"><input type="radio" name="ped-ord-med" value="original" checked onchange="pedUpdOpts()"> <span>Ordem do SPDATA</span></label>
+              <label class="opt-row"><input type="radio" name="ped-ord-med" value="alfa" onchange="pedUpdOpts()"> <span>Ordem alfabética</span></label>
+              <label class="opt-row"><input type="radio" name="ped-ord-med" value="crm" onchange="pedUpdOpts()"> <span>Por CRM</span></label>
+            </div>
+            <div>
+              <div class="opt-label">Ordem dos atendimentos</div>
+              <label class="opt-row"><input type="radio" name="ped-ord-at" value="grupo" checked onchange="pedUpdOpts()"> <span>Por grupo (Pagar / Excluir)</span></label>
+              <label class="opt-row"><input type="radio" name="ped-ord-at" value="data" onchange="pedUpdOpts()"> <span>Por data</span></label>
+              <label class="opt-row"><input type="radio" name="ped-ord-at" value="paciente" onchange="pedUpdOpts()"> <span>Por paciente A–Z</span></label>
+            </div>
+            <div>
+              <div class="opt-label">O que mostrar</div>
+              <label class="opt-row"><input type="radio" name="ped-mostrar" value="todos" checked onchange="pedUpdOpts()"> <span>Todos</span></label>
+              <label class="opt-row"><input type="radio" name="ped-mostrar" value="pagar" onchange="pedUpdOpts()"> <span>Somente a pagar</span></label>
+              <label class="opt-row"><input type="radio" name="ped-mostrar" value="excluir" onchange="pedUpdOpts()"> <span>Somente excluídos</span></label>
+            </div>
+            <div>
+              <div class="opt-label">Orientação</div>
+              <label class="opt-row"><input type="radio" name="ped-orient" value="l" checked onchange="pedUpdOpts()"> <span>Paisagem (recomendado)</span></label>
+              <label class="opt-row"><input type="radio" name="ped-orient" value="p" onchange="pedUpdOpts()"> <span>Retrato</span></label>
+            </div>
+          </div>
+          <div style="margin-bottom:10px">
+            <span class="opt-label">Nome do arquivo</span>
+            <input type="text" class="input-text" id="ped-nome-arq" value="pediatria" style="width:200px">
+            <span style="font-size:11px;color:var(--text3);margin-left:6px">.pdf adicionado automaticamente</span>
+          </div>
+          <div id="ped-prog" class="hidden progress-wrap">
+            <div style="font-size:13px;font-weight:600" id="ped-prog-label">Gerando...</div>
+            <div class="progress-bar"><div class="progress-fill" id="ped-prog-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /pediatria -->
+
+    <!-- ══ ORTOPEDIA ══ -->
+    <div class="module" id="mod-ortopedia">
+      <div id="ort-sec-upload">
+        <div class="card">
+          <div class="card-title">Relatório SPDATA — Honorários Ortopedia</div>
+          <div class="drop-zone" id="ort-drop" onclick="document.getElementById('ort-finput').click()">
+            <div style="font-size:28px;margin-bottom:8px">📂</div>
+            <strong>Clique para selecionar o PDF</strong> ou arraste aqui
+          </div>
+          <input type="file" id="ort-finput" accept=".pdf" style="display:none">
+          <div style="margin-top:12px">
+            <span class="field-label">Ou cole o texto</span>
+            <textarea class="input-text" id="ort-txt" placeholder="Cole o texto do PDF aqui..."></textarea>
+            <button class="btn primary" style="margin-top:8px" onclick="ortProcessar(document.getElementById('ort-txt').value)">▶ Processar</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ort-sec-cfg" class="hidden">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <div>
+              <div class="card-title" style="margin-bottom:0">Confirmar médicos — Ortopedia</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn" onclick="ortAbrirEditor()">✏️ Editar grupos</button>
+              <button class="btn" onclick="ortSelTodos(false)">✕ Limpar</button>
+              <button class="btn" onclick="ortSelTodos(true)">✓ Todos</button>
+              <button class="btn success" onclick="ortAplicar()">→ Continuar</button>
+            </div>
+          </div>
+          <div class="alert info" id="ort-alerta"></div>
+          <div style="margin-bottom:10px" id="ort-grupo-btns"></div>
+          <input class="cfg-search" type="text" id="ort-busca" placeholder="🔍 Buscar médico..." oninput="ortRenderCfg()">
+          <div id="ort-cfg-lista"></div>
+        </div>
+      </div>
+
+      <div id="ort-sec-editor" class="hidden">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+            <div class="card-title" style="margin-bottom:0">Editor de grupos</div>
+            <button class="btn primary" onclick="ortFecharEditor()">← Voltar</button>
+          </div>
+          <div id="ort-editor-body"></div>
+          <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border)">
+            <span class="field-label">Criar novo grupo</span>
+            <div class="btn-group" style="margin-top:6px">
+              <input type="text" class="input-text" id="ort-novo-grp" placeholder="Nome do grupo (ex: Cardiologistas)" style="flex:1;min-width:160px">
+              <button class="btn" onclick="ortCriarGrupo()">+ Criar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ort-sec-resultado" class="hidden">
+        <div class="metrics-grid" id="ort-metricas"></div>
+        <div class="card">
+          <div class="btn-group" style="margin-bottom:14px">
+            <select id="ort-fmedico" onchange="ortRenderTabela()"><option value="">Todos os médicos</option></select>
+            <button class="btn excel" onclick="ortGerarExcel()">📊 Gerar Excel</button>
+            <button class="btn pdf-b" onclick="ortAbrirOpcoesPDF()">📄 Gerar PDF</button>
+            <button class="btn" onclick="ortVoltarCfg()">⚙️ Editar médicos</button>
+          </div>
+          <div class="table-wrap" id="ort-tabela"></div>
+        </div>
+      </div>
+
+      <div id="ort-sec-opcoes-pdf" class="hidden">
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px">
+            <div class="card-title" style="margin-bottom:0">Configurar PDF — Ortopedia</div>
+            <div class="btn-group">
+              <button class="btn" onclick="ortFecharOpcoesPDF()">← Voltar</button>
+              <button class="btn pdf-b" id="ort-btn-pdf" onclick="ortGerarPDF()">📄 Gerar PDF</button>
+            </div>
+          </div>
+          <div class="opt-grid" style="margin-bottom:14px">
+            <div>
+              <div class="opt-label">Ordem dos médicos</div>
+              <label class="opt-row"><input type="radio" name="ort-ord-med" value="original" checked onchange="ortUpdOpts()"> <span>Ordem do SPDATA</span></label>
+              <label class="opt-row"><input type="radio" name="ort-ord-med" value="alfa" onchange="ortUpdOpts()"> <span>Alfabética A–Z</span></label>
+              <label class="opt-row"><input type="radio" name="ort-ord-med" value="crm" onchange="ortUpdOpts()"> <span>Por CRM</span></label>
+            </div>
+            <div>
+              <div class="opt-label">Ordem dos atendimentos</div>
+              <label class="opt-row"><input type="radio" name="ort-ord-at" value="grupo" checked onchange="ortUpdOpts()"> <span>Por grupo</span></label>
+              <label class="opt-row"><input type="radio" name="ort-ord-at" value="data" onchange="ortUpdOpts()"> <span>Por data</span></label>
+              <label class="opt-row"><input type="radio" name="ort-ord-at" value="paciente" onchange="ortUpdOpts()"> <span>Por paciente</span></label>
+              <label class="opt-row"><input type="radio" name="ort-ord-at" value="valor" onchange="ortUpdOpts()"> <span>Por valor</span></label>
+            </div>
+            <div>
+              <div class="opt-label">Orientação</div>
+              <label class="opt-row"><input type="radio" name="ort-orient" value="l" checked onchange="ortUpdOpts()"> <span>Paisagem (recomendado)</span></label>
+              <label class="opt-row"><input type="radio" name="ort-orient" value="p" onchange="ortUpdOpts()"> <span>Retrato</span></label>
+            </div>
+            <div>
+              <div class="opt-label">Resumo geral</div>
+              <label class="opt-row"><input type="radio" name="ort-resumo" value="sim" checked onchange="ortUpdOpts()"> <span>Incluir resumo</span></label>
+              <label class="opt-row"><input type="radio" name="ort-resumo" value="nao" onchange="ortUpdOpts()"> <span>Não incluir</span></label>
+            </div>
+          </div>
+          <div style="margin-bottom:10px">
+            <span class="opt-label">Nome do arquivo</span>
+            <input type="text" class="input-text" id="ort-nome-pdf" value="ortopedia" style="width:200px">
+          </div>
+          <div id="ort-prog-pdf" class="hidden progress-wrap">
+            <div style="font-size:13px;font-weight:600" id="ort-prog-pdf-label">Gerando...</div>
+            <div class="progress-bar"><div class="progress-fill" id="ort-prog-pdf-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /ortopedia -->
+
+    <!-- ══ HOMÔNIMOS ══ -->
+    <div class="module" id="mod-homonimos">
+      <div class="steps" id="hom-steps">
+        <div class="step-item ativo" id="hom-s1">1. Carregar dados</div>
+        <div class="step-item" id="hom-s2">2. Revisar</div>
+        <div class="step-item" id="hom-s3">3. Gerar documentos</div>
+      </div>
+
+      <div id="hom-sec-upload">
+        <div class="card">
+          <div class="card-title">① Relatório SPDATA — Relação de pacientes normal</div>
+          <div class="drop-zone" id="hom-drop" onclick="document.getElementById('hom-finput').click()">
+            <div style="font-size:28px;margin-bottom:8px">📂</div>
+            <strong>Clique para selecionar o PDF</strong> ou arraste aqui
+          </div>
+          <input type="file" id="hom-finput" accept=".pdf" style="display:none">
+          <div style="margin-top:10px">
+            <span class="field-label">Ou cole o texto</span>
+            <textarea class="input-text" id="hom-txt-spdata" placeholder="Cole o texto do PDF aqui..."></textarea>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">② AIHs rejeitadas</div>
+          <div class="alert info">💡 Cole os números das AIHs que a secretaria mandou — um por linha, separados por espaço ou vírgula.</div>
+          <textarea class="input-text" id="hom-txt-aihs" placeholder="3126103220735&#10;3126103221021&#10;..." style="height:110px"></textarea>
+        </div>
+        <div class="card">
+          <div class="card-title">③ Competência</div>
+          <input type="text" class="input-text" id="hom-competencia" value="MARÇO/2026" style="width:220px">
+        </div>
+        <button class="btn primary" style="width:100%;justify-content:center;padding:12px;font-size:14px" onclick="homProcessar()">
+          ▶ Processar e cruzar dados
+        </button>
+      </div>
+
+      <div id="hom-sec-revisar" class="hidden">
+        <div class="metrics-grid" id="hom-metricas"></div>
+        <div id="hom-alerta-nf" class="hidden"></div>
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+            <div>
+              <div class="card-title" style="margin-bottom:0">Dados cruzados</div>
+              <div style="font-size:12px;color:var(--text2)">Diagnóstico e médico solicitante serão preenchidos depois, ao ver os prontuários</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn" onclick="homVoltarUpload()">← Voltar</button>
+              <button class="btn success" onclick="homIrGeracao()">→ Gerar documentos</button>
+            </div>
+          </div>
+          <div class="table-wrap" id="hom-tabela"></div>
+        </div>
+      </div>
+
+      <div id="hom-sec-gerar" class="hidden">
+        <div class="card">
+          <div class="card-title">Gerar documentos Word</div>
+          <div class="alert info" style="margin-bottom:14px">
+            📄 Dois arquivos serão gerados:<br>
+            <strong>1. AIH's Homônimas</strong> — tabela para a secretaria de saúde (diagnóstico e médico em branco para preencher depois)<br>
+            <strong>2. Lista de Prontuários</strong> — guia para separar os prontuários em ordem
+          </div>
+          <div style="margin-bottom:14px">
+            <span class="field-label">Competência</span>
+            <input type="text" class="input-text" id="hom-competencia2" style="width:220px">
+          </div>
+          <div class="btn-group">
+            <button class="btn" onclick="homVoltarRevisar()">← Voltar</button>
+            <button class="btn doc-b" id="hom-btn-gerar" onclick="homGerarDocs()">📄 Gerar os dois documentos</button>
+          </div>
+          <div id="hom-prog" class="hidden progress-wrap">
+            <div style="font-size:13px;font-weight:600" id="hom-prog-label">Gerando...</div>
+            <div class="progress-bar"><div class="progress-fill" id="hom-prog-fill" style="width:0%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /homonimos -->
+
+  </div><!-- /content -->
+</div><!-- /main -->
+
+<!-- ══════════ SCRIPTS ══════════ -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://unpkg.com/docx@8.5.0/build/index.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+// ── NAVEGAÇÃO ─────────────────────────────────────────────────────
+const PAGES = {
+  home:      {title:'Início',           sub:'Plataforma de faturamento SUS',   tag:'Dashboard'},
+  pediatria: {title:'Honorários Pediatria', sub:'Filtro de atendimentos pediátricos', tag:'PDF'},
+  ortopedia: {title:'Honorários Ortopedia', sub:'Relatório por cirurgião / auxiliar / anestesista', tag:'XLS + PDF'},
+  homonimos: {title:"AIH's Homônimas",  sub:'Cruzamento de AIHs rejeitadas',   tag:'Word'},
+};
+
+function navTo(page) {
+  document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.module').forEach(el => el.classList.remove('active'));
+  document.getElementById('nav-'+page)?.classList.add('active');
+  document.getElementById('mod-'+page)?.classList.add('active');
+  const p = PAGES[page]||{};
+  document.getElementById('topbar-title').textContent = p.title||page;
+  document.getElementById('topbar-sub').textContent   = p.sub||'';
+  document.getElementById('topbar-tag').textContent   = p.tag||'';
+}
+
+// ── UTILITÁRIOS ───────────────────────────────────────────────────
+const show = id => document.getElementById(id)?.classList.remove('hidden');
+const hide = id => document.getElementById(id)?.classList.add('hidden');
+const getR = n  => { const e=document.querySelector(`input[name="${n}"]:checked`); return e?e.value:''; };
+function fmtData(d){const p=d.split('/');return p[2]&&p[2].length===2?`${p[0]}/${p[1]}/20${p[2]}`:d;}
+function setProgress(fill,label,pct,color='var(--accent)'){
+  document.getElementById(fill).style.width=pct+'%';
+  document.getElementById(fill).style.background=color;
+  document.getElementById(label).textContent=pct+'% — '+label.split('-').pop();
+}
+function updOptRows(scope){
+  document.querySelectorAll(`input[name^="${scope}"]`).forEach(i=>{
+    i.closest('.opt-row')?.classList.toggle('sel',i.checked);
+  });
+}
+async function lerPDF(file,cb){
+  const buf=await file.arrayBuffer();
+  const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+  let txt='';
+  for(let i=1;i<=pdf.numPages;i++){
+    const pg=await pdf.getPage(i);const ct=await pg.getTextContent();
+    let py=null,ln='';
+    for(const it of ct.items){const y=Math.round(it.transform[5]);if(py!==null&&Math.abs(y-py)>3){txt+=ln.trim()+'\n';ln='';}ln+=it.str+' ';py=y;}
+    if(ln.trim())txt+=ln.trim()+'\n';
+  }
+  cb(txt,pdf.numPages);
+}
+function parsePadraoSPDATA(txt){
+  const mMap=new Map();let crmAtual=null;
+  const reMed=/^([A-ZÁÉÍÓÚÂÊÎÔÛÃÕÇ][A-ZÁÉÍÓÚÂÊÎÔÛÃÕÇ\s]+?)\s+CPF:\s*([\d.\/]+)\s+CRM:\s*(\d+)/i;
+  const reAIH=/^(\d{13})\s+(.+?)\s+(0\d{9})\s+(.+?)\s+(\d{2}\/\d{2}\/\d{4})\s+(\d{2}\/\d{2}\/\d{4})\s+(.+?)\s+(\d+)\s+(\d+)\s+([\d,]+)\s+([\d,]+)/;
+  const cab={hospital:'',proc:'',data:''};
+  txt.split('\n').forEach(raw=>{
+    const l=raw.trim();
+    const mh=l.match(/^(0\d{2,3}-[A-Z].+?)\s+AIHs/i);if(mh)cab.hospital=mh[1].trim();
+    const mp=l.match(/Proc:\s*(\d{2}\/\d{4}\s+a\s+\d{2}\/\d{4})/i);if(mp)cab.proc=mp[1];
+    const mm=l.match(reMed);
+    if(mm){const c=mm[3];crmAtual=c;if(!mMap.has(c))mMap.set(c,{nome:mm[1].trim(),cpf:mm[2],crm:c,atend:[],ordemOriginal:mMap.size});return;}
+    if(!crmAtual)return;
+    const ma=l.match(reAIH);
+    if(ma){const m=mMap.get(crmAtual);const k=ma[1]+ma[3]+ma[7];if(!m.atend.find(a=>a._k===k))m.atend.push({_k:k,aih:ma[1],paciente:ma[2].trim(),proc:ma[3],desc:ma[4].trim(),dataInt:ma[5],dataAlta:ma[6],ato:ma[7].trim(),qtde:ma[8],pontos:ma[9],valor:ma[10],vlrRep:ma[11]});}
+  });
+  return {mMap,cab};
+}
+function dataTs(d){try{const[dd,mm,aa]=d.split('/').map(Number);return new Date(aa,mm-1,dd).getTime();}catch{return 0;}}
+function fv(v){return'R$ '+parseFloat(v.replace(',','.')).toFixed(2).replace('.',',');}
+
+// ═══════════════════════════════════════════════════════════════════
+// MÓDULO: PEDIATRIA
+// ═══════════════════════════════════════════════════════════════════
+const PROC_PED=['0301010145','0310010020'];
+let pedTodos=[], pedSelecionados=[], pedCab={};
+
+function pedSetupDrop(){
+  const drop=document.getElementById('ped-drop');
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)pedLerPDF(f)});
+  document.getElementById('ped-finput').addEventListener('change',e=>{if(e.target.files[0])pedLerPDF(e.target.files[0])});
+}
+function pedLerPDF(file){
+  const d=document.getElementById('ped-drop');d.innerHTML='⏳ Lendo PDF...';
+  lerPDF(file,(txt,np)=>{document.getElementById('ped-txt').value=txt;d.innerHTML=`✅ PDF lido (${np} páginas)`;d.className='drop-zone done';pedProcessar(txt);});
+}
+function pedProcessar(txt){
+  if(!txt||txt.trim().length<30){alert('Texto inválido.');return;}
+  const {mMap,cab}=parsePadraoSPDATA(txt);
+  pedCab=cab;
+  const ehPediatra=crm=>{const m=mMap.get(crm);return m&&m.atend.some(a=>PROC_PED.includes(a.proc));};
+  pedTodos=[...mMap.values()].sort((a,b)=>a.ordemOriginal-b.ordemOriginal).map(m=>({
+    ...m, ehPed:ehPediatra(m.crm), sel:ehPediatra(m.crm), manual:false
+  }));
+  const nP=pedTodos.filter(m=>m.ehPed).length;
+  document.getElementById('ped-alerta').innerHTML=`🩺 <strong>${nP} pediatra(s)</strong> identificado(s) automaticamente pelos procedimentos ${PROC_PED.join(' e ')}.`;
+  hide('ped-sec-upload');show('ped-sec-cfg');pedRenderCfg();
+}
+function pedRenderCfg(){
+  const b=document.getElementById('ped-busca').value.toLowerCase();
+  const fl=pedTodos.filter(m=>!b||m.nome.toLowerCase().includes(b)||m.crm.includes(b));
+  document.getElementById('ped-cfg-lista').innerHTML=fl.map(m=>{
+    const i=pedTodos.indexOf(m);
+    const chips=m.ehPed?'<span class="chip chip-auto">Auto</span>':m.manual?'<span class="chip chip-man">Manual</span>':'<span class="chip chip-ign">Ignorado</span>';
+    return `<div class="med-cfg-row"><input type="checkbox" id="pck${i}" ${m.sel?'checked':''} onchange="pedToggle(${i},this.checked)">
+      <label for="pck${i}" style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1">
+        <span style="font-weight:600;flex:1">${m.nome}</span>
+        <span style="font-size:11px;color:var(--text2)">CRM ${m.crm}</span>
+        <span style="font-size:11px;color:var(--text2)">${m.atend.length} atend.</span>
+        ${chips}
+      </label></div>`;
+  }).join('');
+}
+function pedToggle(i,v){pedTodos[i].sel=v;pedTodos[i].manual=v&&!pedTodos[i].ehPed;pedRenderCfg();}
+function pedVoltar(){hide('ped-sec-cfg');show('ped-sec-upload');}
+function pedVoltarCfg(){hide('ped-sec-resultado');show('ped-sec-cfg');}
+function pedAplicar(){
+  pedSelecionados=pedTodos.filter(m=>m.sel&&m.atend.length>0);
+  if(!pedSelecionados.length){alert('Nenhum médico selecionado.');return;}
+  pedSelecionados.forEach(m=>{
+    m.atend.forEach(at=>{
+      const diaSem=new Date(at.dataInt.split('/').reverse().join('-')).getDay();
+      const fds=diaSem===0||diaSem===6;
+      const procPed=PROC_PED.includes(at.proc);
+      at.status=procPed&&!fds?'EXCLUIR':'PAGAR';
+      at.grupo=at.status;
+    });
+  });
+  pedFillFiltro();pedRenderMetricas();pedRenderTabela();
+  hide('ped-sec-cfg');show('ped-sec-resultado');
+}
+function pedFillFiltro(){
+  const s=document.getElementById('ped-fmedico');
+  s.innerHTML='<option value="">Todos os médicos</option>';
+  pedSelecionados.forEach(m=>{const o=document.createElement('option');o.value=m.crm;o.textContent=m.nome;s.appendChild(o);});
+}
+function pedRenderMetricas(){
+  const ts=pedSelecionados.flatMap(m=>m.atend);
+  const pagar=ts.filter(a=>a.status==='PAGAR');
+  const excluir=ts.filter(a=>a.status==='EXCLUIR');
+  const soma=a=>a.reduce((s,x)=>s+parseFloat(x.valor.replace(',','.')),0);
+  document.getElementById('ped-metricas').innerHTML=`
+    <div class="metric-card"><div class="metric-label">Pediatras</div><div class="metric-value blue">${pedSelecionados.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Total atend.</div><div class="metric-value">${ts.length}</div></div>
+    <div class="metric-card"><div class="metric-label">A pagar</div><div class="metric-value green">${pagar.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Excluídos</div><div class="metric-value red">${excluir.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Valor a pagar</div><div class="metric-value green" style="font-size:14px">R$ ${soma(pagar).toFixed(2).replace('.',',')}</div></div>`;
+}
+function pedRenderTabela(){
+  const fm=document.getElementById('ped-fmedico').value;
+  const fs=document.getElementById('ped-fstatus').value;
+  const lista=fm?pedSelecionados.filter(m=>m.crm===fm):pedSelecionados;
+  let h='<table><thead><tr><th style="width:120px">AIH</th><th style="width:180px">Paciente</th><th style="width:90px">Proc.</th><th style="width:90px">Internação</th><th style="width:90px">Alta</th><th style="width:110px">Ato</th><th style="width:70px">Valor</th><th style="width:80px">Status</th></tr></thead><tbody>';
+  for(const m of lista){
+    const ats=fs?m.atend.filter(a=>a.status===fs):m.atend;if(!ats.length)continue;
+    h+=`<tr class="med-hdr"><td colspan="8">${m.nome} <span style="font-size:11px;font-weight:400;color:var(--text2)">CRM ${m.crm}</span></td></tr>`;
+    ats.forEach((at,i)=>{
+      const cor=at.status==='PAGAR'?'color:var(--success);font-weight:700':'color:var(--danger);font-weight:700';
+      h+=`<tr class="${i%2===0?'par':''}"><td style="font-family:var(--mono);font-size:11px">${at.aih}</td><td title="${at.paciente}">${at.paciente}</td><td style="font-family:var(--mono);font-size:11px">${at.proc}</td><td>${at.dataInt}</td><td>${at.dataAlta}</td><td>${at.ato}</td><td style="text-align:right">${fv(at.valor)}</td><td style="${cor}">${at.status}</td></tr>`;
+    });
+  }
+  document.getElementById('ped-tabela').innerHTML=h+'</tbody></table>';
+}
+function pedAbrirOpcoes(){hide('ped-sec-resultado');show('ped-sec-opcoes');pedUpdOpts();}
+function pedFecharOpcoes(){hide('ped-sec-opcoes');show('ped-sec-resultado');}
+function pedUpdOpts(){updOptRows('ped');}
+function pedGerarPDF(){
+  const btn=document.getElementById('ped-btn-gerar');btn.disabled=true;
+  show('ped-prog');
+  setTimeout(()=>{
+    try{
+      const {jsPDF}=window.jspdf;
+      const orient=getR('ped-orient')||'l';
+      const ordMed=getR('ped-ord-med');
+      const ordAt=getR('ped-ord-at');
+      const mostrar=getR('ped-mostrar');
+      const nomeArq=(document.getElementById('ped-nome-arq').value||'pediatria').trim();
+      const hoje=new Date().toLocaleDateString('pt-BR');
+      const isL=orient==='l';
+      const doc=new jsPDF({orientation:orient,unit:'mm',format:'a4'});
+      const PW=isL?297:210,PH=isL?210:297,ML=10,MR=10,TW=PW-ML-MR;
+      let lista=[...pedSelecionados];
+      if(ordMed==='alfa')lista.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+      else if(ordMed==='crm')lista.sort((a,b)=>parseInt(a.crm)-parseInt(b.crm));
+      const cws=isL?[30,52,22,22,22,26,10,14,22]:[26,42,20,20,20,22,8,12,20];
+      const soma=cws.reduce((a,b)=>a+b,0);cws[cws.length-1]+=(TW-soma);
+      function colX(idx){let x=ML;for(let i=0;i<idx;i++)x+=cws[i];return x;}
+      let primeira=true;
+      for(const med of lista){
+        let ats=med.atend.filter(a=>mostrar==='todos'||a.status===mostrar.toUpperCase());
+        if(!ats.length)continue;
+        if(ordAt==='data')ats=[...ats].sort((a,b)=>dataTs(a.dataInt)-dataTs(b.dataInt));
+        else if(ordAt==='paciente')ats=[...ats].sort((a,b)=>a.paciente.localeCompare(b.paciente,'pt-BR'));
+        if(!primeira)doc.addPage();primeira=false;
+        let y=12;
+        doc.setFillColor(37,99,235);doc.rect(ML,y,TW,7,'F');
+        doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(255,255,255);
+        doc.text(med.nome.toUpperCase(),ML+2,y+5);
+        y+=9;doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(80,80,80);
+        doc.text(`CRM: ${med.crm}   CPF: ${med.cpf||''}   Emitido: ${hoje}`,ML+2,y);y+=6;
+        doc.setFillColor(224,232,240);doc.rect(ML,y,TW,5.5,'F');
+        doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(30,58,138);
+        ['AIH','Paciente','Proc.','Internação','Alta','Ato','Qt','Pts','Valor'].forEach((h,i)=>{
+          const x=colX(i);i>=6?doc.text(h,x+cws[i]-1,y+4,{align:'right'}):doc.text(h,x+1,y+4);
+        });
+        doc.setTextColor(0,0,0);y+=7;
+        let totP=0,totE=0,vlrP=0,vlrE=0;
+        ats.forEach((at,i)=>{
+          if(y>PH-16){doc.addPage();y=10;doc.setFillColor(37,99,235);doc.rect(ML,y,TW,6,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(255,255,255);doc.text(med.nome+' (cont.)',ML+2,y+4);doc.setTextColor(0);y+=8;}
+          if(at.status==='EXCLUIR'){doc.setFillColor(254,242,242);}else{if(i%2===0)doc.setFillColor(250,250,250);else doc.setFillColor(255,255,255);}
+          doc.rect(ML,y,TW,5,'F');
+          doc.setFont('helvetica','normal');doc.setFontSize(6.2);doc.setTextColor(0,0,0);
+          const v=parseFloat(at.valor.replace(',','.'));
+          const txt=[at.aih,at.paciente.substring(0,isL?24:18),at.proc,at.dataInt,at.dataAlta,at.ato.substring(0,isL?14:10),at.qtde,at.pontos,'R$'+v.toFixed(2).replace('.',',')];
+          txt.forEach((t,ti)=>{const x=colX(ti);ti>=6?doc.text(String(t),x+cws[ti]-1,y+3.5,{align:'right'}):doc.text(String(t),x+1,y+3.5);});
+          if(at.status==='PAGAR'){vlrP+=v;totP++;}else{vlrE+=v;totE++;}
+          doc.setDrawColor(220,220,220);doc.line(ML,y+5,PW-MR,y+5);y+=5;
+        });
+        y+=2;
+        doc.setFillColor(220,252,231);doc.rect(ML,y,TW,6,'F');doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(22,101,52);
+        doc.text(`A PAGAR: ${totP} atend.`,ML+2,y+4);doc.text('R$ '+vlrP.toFixed(2).replace('.',','),PW-MR-2,y+4,{align:'right'});y+=7;
+        doc.setFillColor(254,226,226);doc.rect(ML,y,TW,5,'F');doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(153,27,27);
+        doc.text(`EXCLUÍDOS: ${totE} atend.`,ML+2,y+3.5);y+=7;
+      }
+      doc.save(nomeArq+'_'+((pedCab.proc||'hon').replace(/\s/g,'_').replace(/\//g,'-'))+'.pdf');
+      document.getElementById('ped-prog-label').textContent='✅ PDF gerado com sucesso!';
+      document.getElementById('ped-prog-fill').style.width='100%';
+      document.getElementById('ped-prog-fill').style.background='var(--success)';
+      setTimeout(()=>{hide('ped-prog');pedFecharOpcoes();},1500);
+    }catch(e){
+      document.getElementById('ped-prog-label').textContent='❌ Erro: '+e.message;
+      document.getElementById('ped-prog-fill').style.background='var(--danger)';console.error(e);
+    }finally{btn.disabled=false;}
+  },80);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// MÓDULO: ORTOPEDIA
+// ═══════════════════════════════════════════════════════════════════
+let ORT_GRUPOS=[{id:'ortopedistas',nome:'Ortopedistas',cor:'#4C1D95',medicos:[
+  {crm:'35073',nome:'Alessandro Ferreira Torres de Carvalho'},
+  {crm:'54257',nome:'Bruno Quintão Martins da Costa'},
+  {crm:'37224',nome:'Silvio Socrates'},
+  {crm:'19284',nome:'Delandre Coelho Duarte'},
+  {crm:'38006',nome:'Paulo Henrique Duarte Silva'},
+  {crm:'44573',nome:'Fabricio Cabral Aranda'},
+  {crm:'73417',nome:'Pedro Augusto Miranda O. Siqueira'},
+  {crm:'89659',nome:'Gabriell França Callumby'},
+  {crm:'74685',nome:'Wesley de Oliveira Ribeiro'},
+]}];
+const OG=['CIRURGIÃO','AUXILIAR','ANESTESISTA','OUTROS'];
+const OG_COR={CIRURGIÃO:'#4C1D95',AUXILIAR:'#6B21A8',ANESTESISTA:'#3B0764',OUTROS:'#1E1B4B'};
+const OG_HEX={CIRURGIÃO:[76,29,149],AUXILIAR:[107,33,168],ANESTESISTA:[59,7,100],OUTROS:[30,27,75]};
+let ortTodos=[], ortSelecionados=[], ortCab={}, ortGrupoAtivo=null;
+
+function ortGetGrupo(ato){const c=ato.trim().split('-')[0].trim();if(c==='1')return'CIRURGIÃO';if(['2','3','4','5'].includes(c))return'AUXILIAR';if(c==='6')return'ANESTESISTA';return'OUTROS';}
+
+function ortSetupDrop(){
+  const drop=document.getElementById('ort-drop');
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)ortLerPDF(f)});
+  document.getElementById('ort-finput').addEventListener('change',e=>{if(e.target.files[0])ortLerPDF(e.target.files[0])});
+}
+function ortLerPDF(file){
+  const d=document.getElementById('ort-drop');d.innerHTML='⏳ Lendo PDF...';
+  lerPDF(file,(txt,np)=>{document.getElementById('ort-txt').value=txt;d.innerHTML=`✅ PDF lido (${np} páginas)`;d.className='drop-zone done';ortProcessar(txt);});
+}
+function ortProcessar(txt){
+  if(!txt||txt.trim().length<30){alert('Texto inválido.');return;}
+  const {mMap,cab}=parsePadraoSPDATA(txt);
+  ortCab=cab;
+  mMap.forEach(m=>{m.atend.forEach(at=>{at.grupo=ortGetGrupo(at.ato);});});
+  const crmsG=new Set(ORT_GRUPOS.flatMap(g=>g.medicos.map(m=>m.crm)));
+  ortTodos=[...mMap.values()].sort((a,b)=>a.ordemOriginal-b.ordemOriginal).map(m=>({
+    ...m,ehAuto:m.atend.some(a=>a.proc.startsWith('408')),
+    ehGrupo:crmsG.has(m.crm),sel:crmsG.has(m.crm),manual:false,nf:false
+  }));
+  for(const g of ORT_GRUPOS)for(const m of g.medicos)if(!mMap.has(m.crm))ortTodos.push({nome:m.nome,cpf:'',crm:m.crm,atend:[],ehAuto:false,ehGrupo:true,sel:false,manual:false,ordemOriginal:99999,nf:true});
+  const nA=ortTodos.filter(m=>m.ehAuto).length,nG=ortTodos.filter(m=>m.ehGrupo&&!m.ehAuto).length;
+  document.getElementById('ort-alerta').innerHTML=`🦴 <strong>${nA} médico(s) com proc. 408</strong> identificado(s). <strong>${nG} médico(s) pré-selecionados</strong> pelo grupo Ortopedistas.`;
+  ortRenderGrupoBtns();hide('ort-sec-upload');show('ort-sec-cfg');ortRenderCfg();
+}
+function ortRenderGrupoBtns(){
+  const div=document.getElementById('ort-grupo-btns');
+  div.innerHTML='<button class="grupo-btn" onclick="ortSelTodos(false)">Nenhum</button> ';
+  ORT_GRUPOS.forEach(g=>{
+    const b=document.createElement('button');
+    b.className='grupo-btn'+(ortGrupoAtivo===g.id?' ativo':'');
+    b.style.borderColor=g.cor;b.textContent=g.nome;
+    b.onclick=()=>ortAtivarGrupo(g.id);div.appendChild(b);
+  });
+  const ba=document.createElement('button');ba.className='grupo-btn';ba.textContent='Todos do PDF';ba.onclick=()=>ortSelTodos(true);div.appendChild(ba);
+}
+function ortAtivarGrupo(id){
+  ortGrupoAtivo=id;const g=ORT_GRUPOS.find(x=>x.id===id);
+  const cs=new Set(g.medicos.map(m=>m.crm));
+  ortTodos.forEach(m=>{m.sel=cs.has(m.crm);m.ehGrupo=cs.has(m.crm);m.manual=false;});
+  ortRenderGrupoBtns();ortRenderCfg();
+}
+function ortSelTodos(v){ortGrupoAtivo=null;ortTodos.forEach(m=>{m.sel=v&&!m.nf;m.manual=false;});ortRenderGrupoBtns();ortRenderCfg();}
+function ortRenderCfg(){
+  const b=document.getElementById('ort-busca').value.toLowerCase();
+  const fl=ortTodos.filter(m=>!b||m.nome.toLowerCase().includes(b)||m.crm.includes(b));
+  document.getElementById('ort-cfg-lista').innerHTML=fl.map(m=>{
+    const i=ortTodos.indexOf(m);
+    const chips=(m.ehAuto?'<span class="chip chip-auto">Auto 408</span>':'')+(m.ehGrupo?'<span class="chip chip-grp">Grupo</span>':'')+(m.manual?'<span class="chip chip-man">Manual</span>':'')+(m.nf?'<span class="chip chip-nf">Não encontrado</span>':'');
+    return `<div class="med-cfg-row"><input type="checkbox" id="ock${i}" ${m.sel?'checked':''} onchange="ortToggle(${i},this.checked)">
+      <label for="ock${i}" style="display:flex;align-items:center;gap:8px;cursor:pointer;flex:1">
+        <span style="font-weight:600;flex:1">${m.nome}</span>
+        <span style="font-size:11px;color:var(--text2)">CRM ${m.crm}</span>
+        <span style="font-size:11px;color:var(--text2)">${m.atend.length} atend.</span>
+        ${chips}
+      </label></div>`;
+  }).join('');
+}
+function ortToggle(i,v){ortTodos[i].sel=v;ortTodos[i].manual=v&&!ortTodos[i].ehAuto&&!ortTodos[i].ehGrupo;ortRenderCfg();}
+function ortVoltarCfg(){hide('ort-sec-resultado');show('ort-sec-cfg');}
+function ortAplicar(){
+  ortSelecionados=ortTodos.filter(m=>m.sel&&!m.nf&&m.atend.length>0);
+  if(!ortSelecionados.length){alert('Nenhum médico com atendimentos selecionado.');return;}
+  ortFillFiltro();ortRenderMetricas();ortRenderTabela();
+  hide('ort-sec-cfg');show('ort-sec-resultado');
+}
+function ortFillFiltro(){
+  const s=document.getElementById('ort-fmedico');s.innerHTML='<option value="">Todos os médicos</option>';
+  ortSelecionados.forEach(m=>{const o=document.createElement('option');o.value=m.crm;o.textContent=m.nome;s.appendChild(o);});
+}
+function ortRenderMetricas(){
+  const ts=ortSelecionados.flatMap(m=>m.atend);
+  const soma=a=>a.reduce((s,x)=>s+parseFloat(x.valor.replace(',','.')),0);
+  let h=`<div class="metric-card"><div class="metric-label">Médicos</div><div class="metric-value blue">${ortSelecionados.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Atendimentos</div><div class="metric-value">${ts.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Valor total</div><div class="metric-value green" style="font-size:14px">R$ ${soma(ts).toFixed(2).replace('.',',')}</div></div>`;
+  OG.forEach(g=>{const at=ts.filter(a=>a.grupo===g);if(at.length)h+=`<div class="metric-card"><div class="metric-label">${g}</div><div class="metric-value" style="font-size:14px;color:${OG_COR[g]}">R$ ${soma(at).toFixed(2).replace('.',',')}</div></div>`;});
+  document.getElementById('ort-metricas').innerHTML=h;
+}
+function ortRenderTabela(){
+  const fm=document.getElementById('ort-fmedico').value;
+  const lista=fm?ortSelecionados.filter(m=>m.crm===fm):ortSelecionados;
+  let h='<table><thead><tr><th style="width:120px">AIH</th><th style="width:170px">Paciente</th><th style="width:80px">Proc.</th><th style="width:150px">Descrição</th><th style="width:85px">Internação</th><th style="width:85px">Alta</th><th style="width:100px">Ato</th><th style="width:50px">Pts</th><th style="width:75px">Valor</th></tr></thead><tbody>';
+  for(const m of lista){
+    h+=`<tr class="med-hdr"><td colspan="9">${m.nome} <span style="font-size:11px;font-weight:400;color:var(--text2)">CRM ${m.crm}</span></td></tr>`;
+    for(const g of OG){
+      const ats=m.atend.filter(a=>a.grupo===g);if(!ats.length)continue;
+      h+=`<tr class="grp-circ" style="background:${OG_COR[g]}"><td colspan="9" style="background:${OG_COR[g]};color:#fff">${g}</td></tr>`;
+      ats.forEach((at,i)=>{h+=`<tr class="${i%2===0?'par':''}"><td style="font-family:var(--mono);font-size:11px">${at.aih}</td><td title="${at.paciente}">${at.paciente}</td><td style="font-family:var(--mono);font-size:11px">${at.proc}</td><td title="${at.desc}">${at.desc}</td><td>${at.dataInt}</td><td>${at.dataAlta}</td><td>${at.ato}</td><td style="text-align:center">${at.pontos}</td><td style="text-align:right">${fv(at.valor)}</td></tr>`;});
+      const tot=ats.reduce((s,a)=>s+parseFloat(a.valor.replace(',','.')),0);
+      h+=`<tr class="tot-grp"><td colspan="8" style="text-align:right">TOTAL ${g}</td><td style="text-align:right">R$ ${tot.toFixed(2).replace('.',',')}</td></tr>`;
+    }
+    const tC=m.atend.reduce((s,a)=>s+parseFloat(a.valor.replace(',','.')),0);
+    h+=`<tr class="tot-crm"><td colspan="8" style="text-align:right">TOTAL CRM</td><td style="text-align:right">R$ ${tC.toFixed(2).replace('.',',')}</td></tr>`;
+  }
+  document.getElementById('ort-tabela').innerHTML=h+'</tbody></table>';
+}
+function ortGerarExcel(){
+  const XLSX=window.XLSX,wb=XLSX.utils.book_new(),hoje=new Date().toLocaleDateString('pt-BR'),proc=ortCab.proc||'';
+  for(const med of ortSelecionados){
+    const rows=[[med.nome.toUpperCase()],[`CRM: ${med.crm}   Proc: ${proc}   Emitido: ${hoje}`],[],['AIH','Paciente','Procedimento','Descrição','Internação','Alta','Ato','Qtde','Pontos','Valor']];
+    let tot=0;
+    for(const g of OG){const ats=med.atend.filter(a=>a.grupo===g);if(!ats.length)continue;rows.push([g,'','','','','','','','','']);let tg=0;for(const at of ats){const v=parseFloat(at.valor.replace(',','.'));rows.push([at.aih,at.paciente,at.proc,at.desc,at.dataInt,at.dataAlta,at.ato,parseInt(at.qtde)||1,parseInt(at.pontos)||0,v]);tg+=v;}rows.push(['','','','','','','','','',`TOTAL ${g}`]);rows[rows.length-1].push(tg);rows.push([]);tot+=tg;}
+    rows.push(['','','','','','','','','','TOTAL CRM',tot]);
+    const ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=[{wch:16},{wch:34},{wch:13},{wch:38},{wch:12},{wch:12},{wch:14},{wch:6},{wch:8},{wch:14}];
+    XLSX.utils.book_append_sheet(wb,ws,med.nome.substring(0,28).replace(/[\\\/\?\*\[\]]/g,''));
+  }
+  const rr=[['RESUMO GERAL'],['Proc: '+proc],[],['Médico','CRM','Cirurgião','Auxiliar','Anestesista','Outros','TOTAL']];
+  let tp=0,ta=0,tn=0,to=0,tt=0;
+  for(const m of ortSelecionados){const gm={};OG.forEach(g=>{gm[g]=m.atend.filter(a=>a.grupo===g).reduce((s,a)=>s+parseFloat(a.valor.replace(',','.')),0);});const t=Object.values(gm).reduce((s,v)=>s+v,0);rr.push([m.nome,m.crm,gm.CIRURGIÃO,gm.AUXILIAR,gm.ANESTESISTA,gm.OUTROS,t]);tp+=gm.CIRURGIÃO;ta+=gm.AUXILIAR;tn+=gm.ANESTESISTA;to+=gm.OUTROS;tt+=t;}
+  rr.push(['TOTAL GERAL','',tp,ta,tn,to,tt]);
+  const wsR=XLSX.utils.aoa_to_sheet(rr);wsR['!cols']=[{wch:36},{wch:10},{wch:14},{wch:14},{wch:14},{wch:14},{wch:14}];
+  XLSX.utils.book_append_sheet(wb,wsR,'RESUMO GERAL');
+  XLSX.writeFile(wb,`ortopedia_${(proc||'hon').replace(/\s/g,'_').replace(/\//g,'-')}.xlsx`);
+}
+function ortAbrirOpcoesPDF(){hide('ort-sec-resultado');show('ort-sec-opcoes-pdf');ortUpdOpts();}
+function ortFecharOpcoesPDF(){hide('ort-sec-opcoes-pdf');show('ort-sec-resultado');}
+function ortUpdOpts(){updOptRows('ort');}
+function ortGerarPDF(){
+  const btn=document.getElementById('ort-btn-pdf');btn.disabled=true;
+  show('ort-prog-pdf');
+  setTimeout(()=>{
+    try{
+      const {jsPDF}=window.jspdf;
+      const orient=getR('ort-orient')||'l';
+      const ordMed=getR('ort-ord-med');
+      const ordAt=getR('ort-ord-at');
+      const nomeArq=(document.getElementById('ort-nome-pdf').value||'ortopedia').trim();
+      const hoje=new Date().toLocaleDateString('pt-BR');
+      const proc=ortCab.proc||'';
+      const isL=orient==='l';
+      const doc=new jsPDF({orientation:orient,unit:'mm',format:'a4'});
+      const PW=isL?297:210,PH=isL?210:297,ML=10,MR=10,TW=PW-ML-MR;
+      const cws=isL?[30,52,22,56,22,22,28,10,13,22]:[22,30,18,30,17,17,20,8,10,18];
+      const soma=cws.reduce((a,b)=>a+b,0);cws[cws.length-1]+=(TW-soma);
+      function colX(idx){let x=ML;for(let i=0;i<idx;i++)x+=cws[i];return x;}
+      let lista=[...ortSelecionados];
+      if(ordMed==='alfa')lista.sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+      else if(ordMed==='crm')lista.sort((a,b)=>parseInt(a.crm)-parseInt(b.crm));
+      let primeira=true;const totaisRes=[];
+      for(const med of lista){
+        let ats=med.atend;if(!ats.length)continue;
+        if(ordAt==='data')ats=[...ats].sort((a,b)=>dataTs(a.dataInt)-dataTs(b.dataInt));
+        else if(ordAt==='paciente')ats=[...ats].sort((a,b)=>a.paciente.localeCompare(b.paciente,'pt-BR'));
+        else if(ordAt==='valor')ats=[...ats].sort((a,b)=>parseFloat(b.valor.replace(',','.'))-parseFloat(a.valor.replace(',','.')));
+        else{const o={CIRURGIÃO:0,AUXILIAR:1,ANESTESISTA:2,OUTROS:3};ats=[...ats].sort((a,b)=>o[a.grupo]-o[b.grupo]);}
+        if(!primeira)doc.addPage();primeira=false;
+        let y=12;
+        doc.setFillColor(76,29,149);doc.rect(ML,y,TW,7,'F');doc.setFont('helvetica','bold');doc.setFontSize(9);doc.setTextColor(255,255,255);doc.text(med.nome.toUpperCase(),ML+2,y+5);y+=9;
+        doc.setFont('helvetica','normal');doc.setFontSize(7);doc.setTextColor(80,80,80);doc.text(`CRM: ${med.crm}   Proc: ${proc}   Emitido: ${hoje}`,ML+2,y);y+=5;
+        doc.setFillColor(224,220,240);doc.rect(ML,y,TW,5.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(6.5);doc.setTextColor(44,0,96);
+        ['AIH','Paciente','Proc.','Descrição','Internação','Alta','Ato','Qt','Pts','Valor'].forEach((h,i)=>{const x=colX(i);i>=7?doc.text(h,x+cws[i]-1,y+4,{align:'right'}):doc.text(h,x+1,y+4);});
+        doc.setTextColor(0,0,0);y+=7;
+        let totCRM=0;const gu=[];
+        const gIter=ordAt==='grupo'?OG.map(g=>({g,ats:ats.filter(a=>a.grupo===g)})):[{g:'TODOS',ats}];
+        for(const{g,ats:gAts}of gIter){
+          if(!gAts.length)continue;
+          if(y+6>PH-16){doc.addPage();y=10;doc.setFillColor(76,29,149);doc.rect(ML,y,TW,6,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(255,255,255);doc.text(med.nome+' (cont.)',ML+2,y+4);doc.setTextColor(0);y+=8;}
+          const cor=OG_HEX[g]||[30,27,75];
+          doc.setFillColor(...cor);doc.rect(ML,y,TW,5.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(255,255,255);doc.text(g,PW/2,y+4,{align:'center'});doc.setTextColor(0,0,0);y+=7;
+          let totG=0;
+          for(let i=0;i<gAts.length;i++){
+            if(y+5>PH-14){doc.addPage();y=10;doc.setFillColor(76,29,149);doc.rect(ML,y,TW,6,'F');doc.setFont('helvetica','bold');doc.setFontSize(8);doc.setTextColor(255,255,255);doc.text(med.nome+' (cont.)',ML+2,y+4);doc.setTextColor(0);y+=8;}
+            const at=gAts[i];if(i%2===0){doc.setFillColor(248,245,255);doc.rect(ML,y,TW,5,'F');}
+            doc.setFont('helvetica','normal');doc.setFontSize(6.2);doc.setTextColor(0,0,0);
+            const v=parseFloat(at.valor.replace(',','.'));
+            [at.aih,at.paciente.substring(0,isL?26:18),at.proc,at.desc.substring(0,isL?30:18),at.dataInt,at.dataAlta,at.ato.substring(0,12),at.qtde,at.pontos,'R$'+v.toFixed(2).replace('.',',')].forEach((t,ti)=>{const x=colX(ti);ti>=7?doc.text(String(t),x+cws[ti]-1,y+3.5,{align:'right'}):doc.text(String(t),x+1,y+3.5);});
+            doc.setDrawColor(225,225,225);doc.line(ML,y+5,PW-MR,y+5);y+=5;totG+=v;
+          }
+          doc.setFillColor(237,224,250);doc.rect(ML,y,TW,5.5,'F');doc.setFont('helvetica','bold');doc.setFontSize(7);doc.setTextColor(76,29,149);
+          doc.text(`TOTAL ${g}`,colX(8)+cws[8]-1,y+4,{align:'right'});doc.text('R$ '+totG.toFixed(2).replace('.',','),colX(9)+cws[9]-1,y+4,{align:'right'});doc.setTextColor(0,0,0);y+=7;
+          totCRM+=totG;gu.push([g,totG]);
+        }
+        y+=2;doc.setFillColor(76,29,149);doc.rect(ML,y,TW,8,'F');doc.setFont('helvetica','bold');doc.setFontSize(7.5);doc.setTextColor(255,255,255);
+        doc.text('TOTAL CRM',colX(8)+cws[8]-1,y+5,{align:'right'});doc.setFontSize(9);doc.text('R$ '+totCRM.toFixed(2).replace('.',','),colX(9)+cws[9]-1,y+5,{align:'right'});
+        doc.setTextColor(0,0,0);totaisRes.push({nome:med.nome,crm:med.crm,grupos:gu,total:totCRM});
+      }
+      doc.save(nomeArq+'_'+((proc||'hon').replace(/\s/g,'_').replace(/\//g,'-'))+'.pdf');
+      document.getElementById('ort-prog-pdf-label').textContent='✅ PDF gerado!';
+      document.getElementById('ort-prog-pdf-fill').style.width='100%';
+      document.getElementById('ort-prog-pdf-fill').style.background='var(--success)';
+      setTimeout(()=>{hide('ort-prog-pdf');ortFecharOpcoesPDF();},1500);
+    }catch(e){document.getElementById('ort-prog-pdf-label').textContent='❌ Erro: '+e.message;document.getElementById('ort-prog-pdf-fill').style.background='var(--danger)';console.error(e);}
+    finally{btn.disabled=false;}
+  },80);
+}
+// Editor grupos ortopedia
+function ortAbrirEditor(){hide('ort-sec-cfg');show('ort-sec-editor');ortRenderEditor();}
+function ortFecharEditor(){hide('ort-sec-editor');show('ort-sec-cfg');ortRenderGrupoBtns();}
+function ortRenderEditor(){
+  document.getElementById('ort-editor-body').innerHTML=ORT_GRUPOS.map((g,gi)=>`
+    <div style="margin-bottom:12px;padding:12px;border:1px solid var(--border);border-radius:8px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:${g.cor}"></span>
+          <strong>${g.nome}</strong><span style="font-size:11px;color:var(--text2)">${g.medicos.length} médico(s)</span>
+        </div>
+        ${ORT_GRUPOS.length>1?`<button class="btn" style="color:var(--danger);font-size:11px" onclick="ortRemGrupo(${gi})">🗑 Remover grupo</button>`:''}
+      </div>
+      <div style="margin-bottom:8px;display:flex;flex-wrap:wrap">${g.medicos.map((m,mi)=>`<span class="tag-rem" onclick="ortRemMed(${gi},${mi})">${m.nome} <span style="opacity:.5">CRM ${m.crm}</span> ✕</span>`).join('')}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input type="text" class="input-text" id="ocrm${gi}" placeholder="CRM" style="width:80px">
+        <input type="text" class="input-text" id="onome${gi}" placeholder="Nome do médico" style="flex:1;min-width:130px">
+        <button class="btn" onclick="ortAddMed(${gi})">+ Adicionar</button>
+      </div>
+    </div>`).join('');
+}
+function ortAddMed(gi){const crm=document.getElementById(`ocrm${gi}`).value.trim(),nome=document.getElementById(`onome${gi}`).value.trim();if(!crm||!nome){alert('Informe CRM e nome.');return;}if(ORT_GRUPOS[gi].medicos.find(m=>m.crm===crm)){alert('CRM já existe.');return;}ORT_GRUPOS[gi].medicos.push({crm,nome});ortRenderEditor();}
+function ortRemMed(gi,mi){ORT_GRUPOS[gi].medicos.splice(mi,1);ortRenderEditor();}
+function ortRemGrupo(gi){if(!confirm(`Remover "${ORT_GRUPOS[gi].nome}"?`))return;ORT_GRUPOS.splice(gi,1);ortRenderEditor();}
+function ortCriarGrupo(){const nome=document.getElementById('ort-novo-grp').value.trim();if(!nome){alert('Informe o nome.');return;}const cores=['#1E40AF','#166534','#9A3412','#1E3A5F'];ORT_GRUPOS.push({id:'g'+Date.now(),nome,cor:cores[ORT_GRUPOS.length%cores.length],medicos:[]});document.getElementById('ort-novo-grp').value='';ortRenderEditor();}
+
+// ═══════════════════════════════════════════════════════════════════
+// MÓDULO: HOMÔNIMOS
+// ═══════════════════════════════════════════════════════════════════
+let homDados={}, homPorNome={}, homNaoEncontradas=[];
+
+function homSetupDrop(){
+  const drop=document.getElementById('hom-drop');
+  drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+  drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+  drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');const f=e.dataTransfer.files[0];if(f)homLerPDF(f)});
+  document.getElementById('hom-finput').addEventListener('change',e=>{if(e.target.files[0])homLerPDF(e.target.files[0])});
+}
+function homLerPDF(file){
+  const d=document.getElementById('hom-drop');d.innerHTML='⏳ Lendo PDF...';
+  lerPDF(file,(txt,np)=>{document.getElementById('hom-txt-spdata').value=txt;d.innerHTML=`✅ PDF lido (${np} páginas)`;d.className='drop-zone done';});
+}
+function homProcessar(){
+  const txtS=document.getElementById('hom-txt-spdata').value;
+  const txtA=document.getElementById('hom-txt-aihs').value;
+  if(!txtS.trim()){alert('Cole o texto do relatório SPDATA.');return;}
+  if(!txtA.trim()){alert('Cole as AIHs rejeitadas.');return;}
+  const pac={};
+  const re=/[|](\d{13})\s+(.+?)\s+(\d{1,3})\s+(\d{2}\/\d{2}\/\d{2})\s+(\d{2}\/\d{2}\/\d{2})\s+(\S+)\s+(\S+)\s+(\d+)\s+(\S+)\s+(\S+)\s+(\d+)\s+([^|]+)/g;
+  let m;
+  while((m=re.exec(txtS))!==null){const aih=m[1].trim(),nome=m[2].trim();pac[aih]={aih,nome,baixa:fmtData(m[4]),alta:fmtData(m[5]),medico:m[12].replace(/\|/g,'').trim()};}
+  const aihs=new Set();const rA=/\d{13}/g;let mA;while((mA=rA.exec(txtA))!==null)aihs.add(mA[0]);
+  if(!Object.keys(pac).length){alert('Não foi possível ler o SPDATA.');return;}
+  if(!aihs.size){alert('Nenhuma AIH encontrada.');return;}
+  homDados={};homNaoEncontradas=[];
+  for(const aih of aihs){if(pac[aih])homDados[aih]={...pac[aih]};else homNaoEncontradas.push(aih);}
+  homPorNome={};
+  for(const aih in homDados){const r=homDados[aih];if(!homPorNome[r.nome])homPorNome[r.nome]=[];homPorNome[r.nome].push(r);}
+  for(const n in homPorNome)homPorNome[n].sort((a,b)=>new Date(a.baixa.split('/').reverse().join('-'))-new Date(b.baixa.split('/').reverse().join('-')));
+  const totalAih=Object.keys(homDados).length,totalPac=Object.keys(homPorNome).length;
+  document.getElementById('hom-metricas').innerHTML=`
+    <div class="metric-card"><div class="metric-label">AIHs rejeitadas</div><div class="metric-value blue">${aihs.size}</div></div>
+    <div class="metric-card"><div class="metric-label">Encontradas</div><div class="metric-value green">${totalAih}</div></div>
+    <div class="metric-card"><div class="metric-label">Não encontradas</div><div class="metric-value ${homNaoEncontradas.length?'red':''}">${homNaoEncontradas.length}</div></div>
+    <div class="metric-card"><div class="metric-label">Pacientes</div><div class="metric-value">${totalPac}</div></div>`;
+  const nfDiv=document.getElementById('hom-alerta-nf');
+  if(homNaoEncontradas.length){nfDiv.className='alert warn';nfDiv.innerHTML=`⚠️ <strong>${homNaoEncontradas.length} AIH(s) não encontrada(s):</strong> <small style="font-family:var(--mono)">${homNaoEncontradas.join(' · ')}</small>`;show('hom-alerta-nf');}else hide('hom-alerta-nf');
+  homRenderTabela();homSetStep(2);hide('hom-sec-upload');show('hom-sec-revisar');
+  document.getElementById('hom-competencia2').value=document.getElementById('hom-competencia').value;
+}
+function homRenderTabela(){
+  const nomes=Object.keys(homPorNome).sort();
+  let h='<table><thead><tr><th style="width:28%">Paciente / AIH</th><th style="width:12%">Internação</th><th style="width:12%">Alta</th><th style="width:30%">Médico (SPDATA)</th><th style="width:18%">Diag. / Méd. Solic.</th></tr></thead><tbody>';
+  nomes.forEach(nome=>{
+    homPorNome[nome].forEach((r,i)=>{
+      h+=`<tr><td>${i===0?`<strong>${nome}</strong><br>`:''}<span style="font-family:var(--mono);font-size:11px;color:var(--text2)">${r.aih}</span></td><td style="text-align:center">${r.baixa}</td><td style="text-align:center">${r.alta}</td><td style="font-size:11px">${r.medico}</td><td style="font-size:11px;color:var(--text3);font-style:italic">Preencher ao ver o prontuário</td></tr>`;
+    });
+  });
+  document.getElementById('hom-tabela').innerHTML=h+'</tbody></table>';
+}
+function homSetStep(n){for(let i=1;i<=3;i++){const el=document.getElementById(`hom-s${i}`);el.className='step-item'+(i===n?' ativo':i<n?' done':'');}}
+function homVoltarUpload(){homSetStep(1);hide('hom-sec-revisar');show('hom-sec-upload');}
+function homVoltarRevisar(){homSetStep(2);hide('hom-sec-gerar');show('hom-sec-revisar');}
+function homIrGeracao(){homSetStep(3);hide('hom-sec-revisar');show('hom-sec-gerar');}
+async function homGerarDocs(){
+  const btn=document.getElementById('hom-btn-gerar');btn.disabled=true;
+  const competencia=document.getElementById('hom-competencia2').value||'';
+  show('hom-prog');
+  document.getElementById('hom-prog-fill').style.width='15%';
+  document.getElementById('hom-prog-label').textContent='Preparando...';
+  try{
+    const {Document,Packer,Paragraph,Table,TableRow,TableCell,WidthType,AlignmentType,VerticalAlign,BorderStyle,TextRun,ShadingType,convertInchesToTwip}=docx;
+    const nomes=Object.keys(homPorNome).sort();
+    const AZUL='1F3864',LILAS='EEF2FF',BRNCO='FFFFFF',AZUL2='EBF3FB';
+    function brd(c='CCCCCC'){const b={style:BorderStyle.SINGLE,size:3,color:c};return{top:b,bottom:b,left:b,right:b};}
+    function shd(fill){return{type:ShadingType.SOLID,fill,color:fill};}
+    function hdrCell(text){return new TableCell({shading:shd(AZUL),verticalAlign:VerticalAlign.CENTER,borders:brd('FFFFFF'),children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({text,bold:true,size:18,color:'FFFFFF',font:'IBM Plex Sans'})]})]}); }
+    function datCell(text,bg,align=AlignmentType.CENTER){return new TableCell({shading:shd(bg),verticalAlign:VerticalAlign.CENTER,borders:brd(),children:[new Paragraph({alignment:align,children:[new TextRun({text:String(text||''),size:16,font:'IBM Plex Sans',color:'000000'})]})]});}
+
+    document.getElementById('hom-prog-fill').style.width='30%';
+    document.getElementById('hom-prog-label').textContent='Gerando homônimos...';
+
+    // Doc 1
+    const rows1=[new TableRow({tableHeader:true,children:[hdrCell('Paciente'),hdrCell('Data De\nInternação'),hdrCell('Diagnóstico'),hdrCell('Médico')]})];
+    nomes.forEach((nome,idx)=>{
+      const bg=idx%2===0?BRNCO:LILAS;
+      homPorNome[nome].forEach((r,i)=>{
+        const pacRuns=[];
+        if(i===0){pacRuns.push(new TextRun({text:nome,bold:true,size:16,font:'IBM Plex Sans',color:'000000'}));pacRuns.push(new TextRun({break:1}));}
+        pacRuns.push(new TextRun({text:r.aih,size:15,font:'IBM Plex Mono',color:'555555'}));
+        const pacCell=new TableCell({shading:shd(bg),verticalAlign:VerticalAlign.CENTER,borders:brd(),children:[new Paragraph({children:pacRuns})]});
+        rows1.push(new TableRow({children:[pacCell,datCell(`${r.baixa} A ${r.alta}`,bg),datCell('',bg),datCell('',bg)]}));
+      });
+    });
+    const doc1=new Document({sections:[{properties:{page:{size:{width:convertInchesToTwip(11.69),height:convertInchesToTwip(8.27)},margin:{top:720,bottom:720,left:720,right:720}}},children:[
+      new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:200},children:[new TextRun({text:`AIH'S HOMÔNIMAS ${competencia.toUpperCase()}`,bold:true,size:28,font:'IBM Plex Sans'})]}),
+      new Paragraph({spacing:{after:120},children:[new TextRun('')]}),
+      new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[2500,2000,3500,1800],rows:rows1})
+    ]}]});
+
+    document.getElementById('hom-prog-fill').style.width='60%';
+    document.getElementById('hom-prog-label').textContent='Gerando lista de prontuários...';
+
+    // Doc 2
+    const rows2=[new TableRow({tableHeader:true,children:[hdrCell('#'),hdrCell('Paciente / AIH'),hdrCell('Médico Responsável'),hdrCell('Internação'),hdrCell('Alta')]})];
+    let num=1;
+    nomes.forEach((nome,idx)=>{
+      const bg=idx%2===0?BRNCO:AZUL2;
+      homPorNome[nome].forEach((r,i)=>{
+        const numCell=new TableCell({shading:shd(bg),verticalAlign:VerticalAlign.CENTER,borders:brd(),children:[new Paragraph({alignment:AlignmentType.CENTER,children:i===0?[new TextRun({text:String(num++),bold:true,size:18,font:'IBM Plex Sans'})]:[new TextRun('')]})]});
+        const pacRuns=[];if(i===0){pacRuns.push(new TextRun({text:nome,bold:true,size:18,font:'IBM Plex Sans'}));pacRuns.push(new TextRun({break:1}));}
+        pacRuns.push(new TextRun({text:`AIH: ${r.aih}`,size:15,font:'IBM Plex Mono',color:'555555'}));
+        const pacCell=new TableCell({shading:shd(bg),verticalAlign:VerticalAlign.CENTER,borders:brd(),children:[new Paragraph({children:pacRuns})]});
+        rows2.push(new TableRow({children:[numCell,pacCell,datCell(r.medico||'',bg),datCell(r.baixa||'',bg),datCell(r.alta||'',bg)]}));
+      });
+    });
+    const totP=nomes.length,totA=nomes.reduce((s,n)=>s+homPorNome[n].length,0);
+    const doc2=new Document({sections:[{properties:{page:{size:{width:convertInchesToTwip(8.27),height:convertInchesToTwip(11.69)},margin:{top:720,bottom:720,left:900,right:900}}},children:[
+      new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:160},children:[new TextRun({text:`LISTA DE PRONTUÁRIOS — ${competencia.toUpperCase()}`,bold:true,size:26,font:'IBM Plex Sans'})]}),
+      new Paragraph({alignment:AlignmentType.CENTER,spacing:{after:200},children:[new TextRun({text:'Separar em ordem alfabética • dentro de cada paciente, por data de internação',italics:true,size:18,font:'IBM Plex Sans',color:'666666'})]}),
+      new Table({width:{size:100,type:WidthType.PERCENTAGE},columnWidths:[700,3200,2800,1500,1500],rows:rows2}),
+      new Paragraph({spacing:{before:200},children:[new TextRun('')]}),
+      new Paragraph({alignment:AlignmentType.RIGHT,children:[new TextRun({text:`Total de pacientes: ${totP}  |  Total de AIHs: ${totA}`,bold:true,size:18,font:'IBM Plex Sans'})]})
+    ]}]});
+
+    document.getElementById('hom-prog-fill').style.width='85%';
+    document.getElementById('hom-prog-label').textContent='Salvando arquivos...';
+
+    const slug=competencia.replace('/','_').replace(' ','_');
+    const mime='application/vnd.openxmlformats-officedocument.wordprocessingml.document';
+    const [b1,b2]=await Promise.all([Packer.toBlob(doc1),Packer.toBlob(doc2)]);
+    function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();}
+    dl(b1,`AIHs_Homonimas_${slug}.docx`);
+    await new Promise(r=>setTimeout(r,600));
+    dl(b2,`Lista_Prontuarios_${slug}.docx`);
+
+    document.getElementById('hom-prog-fill').style.width='100%';
+    document.getElementById('hom-prog-fill').style.background='var(--success)';
+    document.getElementById('hom-prog-label').textContent='✅ Documentos gerados com sucesso!';
+    setTimeout(()=>{hide('hom-prog');},2000);
+  }catch(e){
+    document.getElementById('hom-prog-fill').style.background='var(--danger)';
+    document.getElementById('hom-prog-label').textContent='❌ Erro: '+e.message;
+    console.error(e);
+  }finally{btn.disabled=false;}
+}
+
+// ── INICIALIZAÇÃO ─────────────────────────────────────────────────
+pedSetupDrop();
+ortSetupDrop();
+homSetupDrop();
+</script>
+</body>
+</html>
